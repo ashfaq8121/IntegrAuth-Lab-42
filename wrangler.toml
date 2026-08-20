@@ -1,0 +1,16 @@
+name = "integrauth-oidc-rp"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Non-secret configuration. Override per-environment with `wrangler.toml`
+# [env.production] blocks, or just edit these for local dev.
+[vars]
+OIDC_ISSUER = "https://lab.integrauth.com"
+OIDC_CLIENT_ID = "REPLACE_WITH_YOUR_REGISTERED_CLIENT_ID"
+OIDC_REDIRECT_URI = "http://localhost:8787/callback"
+OIDC_SCOPE = "openid email"
+
+# Secrets (client_secret, session-signing key) are NOT stored here.
+# Set them with:
+#   wrangler secret put OIDC_CLIENT_SECRET
+#   wrangler secret put SESSION_SECRET
